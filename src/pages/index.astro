@@ -21,15 +21,15 @@ const photo = '/me.jpg';
     /* Clean, angular, professional profile: porcelain ground, ink text, one quiet slate accent.
        Sections read like a spec sheet — label in the left margin, a rule and air between each. */
     :root{
-      --bg:#F5F5F2; --fg:#1A1B1D; --muted:#6C6F73; --line:#D9D9D3; --line-strong:#B6B6AE; --accent:#315B86;
+      --bg:#F5F5F2; --fg:#1A1B1D; --muted:#6C6F73; --line:#D9D9D3; --line-strong:#B6B6AE; --accent:#315B86; --ok:#2FA35C;
       --serif:'Newsreader',Georgia,'Times New Roman',serif;
       --sans:'Inter','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Segoe UI',system-ui,sans-serif;
       --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
     }
     @media (prefers-color-scheme:dark){
-      :root:not([data-theme="light"]){ --bg:#141517; --fg:#ECECEA; --muted:#9A9DA2; --line:#2B2C2F; --line-strong:#43454A; --accent:#89B2D6; color-scheme:dark; }
+      :root:not([data-theme="light"]){ --bg:#141517; --fg:#ECECEA; --muted:#9A9DA2; --line:#2B2C2F; --line-strong:#43454A; --accent:#89B2D6; --ok:#54BE7B; color-scheme:dark; }
     }
-    :root[data-theme="dark"]{ --bg:#141517; --fg:#ECECEA; --muted:#9A9DA2; --line:#2B2C2F; --line-strong:#43454A; --accent:#89B2D6; color-scheme:dark; }
+    :root[data-theme="dark"]{ --bg:#141517; --fg:#ECECEA; --muted:#9A9DA2; --line:#2B2C2F; --line-strong:#43454A; --accent:#89B2D6; --ok:#54BE7B; color-scheme:dark; }
 
     *{box-sizing:border-box;}
     body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
@@ -85,6 +85,7 @@ const photo = '/me.jpg';
     .d{color:var(--muted);font-size:.92rem;margin-top:3px;line-height:1.5;}
     .d b{color:var(--fg);font-weight:600;}
     .meta{color:var(--muted);font-size:.82rem;white-space:nowrap;font-variant-numeric:tabular-nums;}
+    .now{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:7px;vertical-align:1px;}
     .tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;}
     .tags span{font-size:.74rem;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 8px;}
     .skills p{margin:0 0 8px;}
@@ -138,7 +139,7 @@ const photo = '/me.jpg';
       <p class="label">Research</p>
       <div class="body">
         <p class="lab-name"><a href="https://sites.google.com/view/slpr" target="_blank" rel="noopener noreferrer">SLPR Lab</a> — Speech, Language, Perception &amp; Reasoning, SKKU</p>
-        <p class="lab-who">Research Intern · advised by Prof. Kyuhong Shim · Jun 2026 – Present</p>
+        <p class="lab-who">Research Intern · advised by Prof. Kyuhong Shim · <span class="now" aria-hidden="true"></span>Jun 2026 – Present</p>
         <div class="chips">
           <span>Speech–robotics integration</span>
           <span>On-device speech processing</span>
@@ -168,9 +169,16 @@ const photo = '/me.jpg';
         <div class="row">
           <div class="main">
             <div class="t">Sungkyunkwan University (SKKU)</div>
-            <div class="d">B.S. in Intelligent Software · Seoul</div>
+            <div class="d">B.S. in Intelligent Software · 1st year · Seoul</div>
           </div>
-          <div class="meta">Expected 2030</div>
+          <div class="meta"><span class="now" aria-hidden="true"></span>Expected 2030</div>
+        </div>
+        <div class="row">
+          <div class="main">
+            <div class="t">Gyeongsan Science High School</div>
+            <div class="d">Gyeongsan, Korea</div>
+          </div>
+          <div class="meta">2023 – 2025</div>
         </div>
       </div>
     </section>
