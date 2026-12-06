@@ -38,7 +38,8 @@ const photo = '/me.jpg';
     ::selection{background:color-mix(in srgb,var(--accent) 22%,transparent);}
     :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
 
-    .page{max-width:720px;margin:0 auto;padding:clamp(48px,9vw,96px) max(24px,env(safe-area-inset-left,0px));}
+    .page{max-width:960px;margin:0 auto;padding:clamp(48px,9vw,96px) max(24px,env(safe-area-inset-left,0px));}
+    .hero,.lede{max-width:720px;}
 
     .hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;}
     .portrait{width:128px;aspect-ratio:413/531;overflow:hidden;border:1px solid var(--line-strong);background:#fff;}
@@ -62,8 +63,12 @@ const photo = '/me.jpg';
 
     .lede{margin:32px 0 0;font-size:1.06rem;line-height:1.6;max-width:62ch;}
 
+    .cols{margin-top:52px;}
+    @media(min-width:821px){
+      .cols{columns:2;column-gap:48px;}
+      .section{break-inside:avoid;}
+    }
     .section{display:grid;grid-template-columns:116px 1fr;gap:0 34px;padding-top:30px;border-top:1px solid var(--line-strong);}
-    .section:first-of-type{margin-top:52px;}
     .label{margin:0;font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding-top:3px;}
     .body{min-width:0;padding-bottom:30px;}
 
@@ -135,6 +140,7 @@ const photo = '/me.jpg';
 
     <p class="lede">I build machine-learning systems for speech and audio, and ship them as software people use. Undergraduate researcher at Sungkyunkwan University's SLPR Lab, in the Intelligent Software program.</p>
 
+    <div class="cols">
     <section class="section">
       <p class="label">Research</p>
       <div class="body">
@@ -178,10 +184,21 @@ const photo = '/me.jpg';
           <div class="main">
             <div class="t">Gyeongsan Science High School</div>
             <div class="d">Gyeongsan, Korea</div>
-            <div class="d"><b>CanSat Competition (KAIST)</b> — Grand Prize, Minister of Science &amp; ICT Award, 2023</div>
-            <div class="d">Algal-bloom prediction &amp; remediation project; paper at the <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11658100" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none">KSAS 2023 Fall Conference</a></div>
           </div>
           <div class="meta">2023 – 2025</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="label">Honors</p>
+      <div class="body">
+        <div class="row">
+          <div class="main">
+            <div class="t">CanSat Competition (KAIST) — Grand Prize</div>
+            <div class="d">Minister of Science &amp; ICT Award · high-school division. Algal-bloom spread prediction &amp; remediation; paper at the <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11658100" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none">KSAS 2023 Fall Conference</a>.</div>
+          </div>
+          <div class="meta">2023</div>
         </div>
       </div>
     </section>
@@ -275,6 +292,7 @@ const photo = '/me.jpg';
         </div>
       </div>
     </section>
+    </div>
 
     <footer>© 2026 Zinu Kim · Seoul, Korea</footer>
   </main>
