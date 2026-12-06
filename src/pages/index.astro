@@ -83,6 +83,7 @@ const photo = '/me.jpg';
     .t a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;}
     .t a:hover{border-bottom-color:currentColor;}
     .d{color:var(--muted);font-size:.92rem;margin-top:3px;line-height:1.5;}
+    .d b{color:var(--fg);font-weight:600;}
     .meta{color:var(--muted);font-size:.82rem;white-space:nowrap;font-variant-numeric:tabular-nums;}
     .tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;}
     .tags span{font-size:.74rem;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 8px;}
@@ -143,11 +144,18 @@ const photo = '/me.jpg';
           <span>On-device speech processing</span>
           <span>Robust speech recognition &amp; enhancement</span>
         </div>
-        <p class="sublabel">Publication</p>
+        <p class="sublabel">Publications</p>
         <div class="row">
           <div class="main">
-            <div class="t">NeurIPS 2026 Workshop on On-Device Intelligence (ODI)</div>
-            <div class="d">Accepted poster.</div>
+            <div class="t"><a href="https://arxiv.org/abs/2610.37024" target="_blank" rel="noopener noreferrer">StreamSE: Neural Audio Codec-based Streaming Speech Enhancement for On-device Inference</a></div>
+            <div class="d">Hyunjin Choi, <b>Zinu Kim</b>, Junwon Moon, Jeongyun Chae, Seungbeom Kim, Kyuhong Shim · NeurIPS 2026 Workshop on On-Device Intelligence (ODI)</div>
+          </div>
+          <div class="meta">2026</div>
+        </div>
+        <div class="row">
+          <div class="main">
+            <div class="t"><a href="https://arxiv.org/abs/2610.36643" target="_blank" rel="noopener noreferrer">Tap2Listen: Instant Target Switching for Streaming Audio-Visual Speaker Extraction</a></div>
+            <div class="d">Hansol Park, Minkyung Song, <b>Zinu Kim</b>, Yujun Lee, Hoseong Ahn, Hyunjin Choi, Kyuhong Shim · NeurIPS 2026 Workshop on On-Device Intelligence (ODI)</div>
           </div>
           <div class="meta">2026</div>
         </div>
