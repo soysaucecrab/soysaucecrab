@@ -9,6 +9,7 @@
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 
 \definecolor{ink}{HTML}{1A1B1D}
@@ -21,15 +22,22 @@
 \setlength{\parindent}{0pt}
 \pagestyle{empty}
 
-% --- section style: small caps-ish bold label with a thin rule ---
-\titleformat{\section}{\large\bfseries\color{ink}}{}{0pt}{}[\vspace{1pt}{\color{rule}\titlerule[0.8pt]}]
-\titlespacing*{\section}{0pt}{14pt}{7pt}
+% --- section headers: letterspaced small-caps-style label with a thin rule ---
+\newcommand{\schead}[1]{\textls*[140]{\MakeUppercase{#1}}}
+\titleformat{\section}{\small\bfseries\color{ink}}{}{0pt}{\schead}[\vspace{2pt}{\color{rule}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{11pt}{5pt}
 
-\newcommand{\entry}[4]{%
-  % #1 title  #2 right  #3 subtitle  #4 right-sub
-  \textbf{#1}\hfill{\color{muted}#2}\\[1pt]
-  {\color{muted}#3}\ifx\relax#4\relax\else\hfill{\color{muted}#4}\fi\par\vspace{3pt}
-}
+% --- date-gutter timeline row: #1 left gutter (dates / number / label), #2 body ---
+\newlength{\gw}\setlength{\gw}{2.5cm}
+\newcommand{\gap}{3mm}
+\newcommand{\now}{\textcolor{ok}{\textbullet}\,Present}
+\newcommand{\range}[2]{#1\\[-2.5pt]\textbar\\[-2.5pt]#2}
+\newcommand{\row}[2]{%
+  \noindent
+  \begin{minipage}[t]{\gw}\raggedright\scriptsize\itshape\color{muted}#1\end{minipage}%
+  \hspace{\gap}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\gw-\gap\relax}#2\end{minipage}%
+  \par\vspace{5pt}}
 
 \begin{document}
 \color{ink}
@@ -45,54 +53,59 @@ Seoul, Korea}
 
 % ---------- Research ----------
 \section{Research}
-\textbf{SLPR Lab} — Speech, Language, Perception \& Reasoning, Sungkyunkwan University\hfill{\color{muted}\textcolor{ok}{\textbullet}\ Jun 2026 -- Present}\\[1pt]
-{\color{muted}Research Intern \,\textbullet\, advised by Prof.\ Kyuhong Shim}
-\begin{itemize}[leftmargin=1.1em,itemsep=1pt,topsep=4pt]
-  \item Speech--robotics integration.
-  \item On-device speech processing.
-  \item Robust speech recognition \& enhancement.
-\end{itemize}
+\row{\range{\now}{Jun 2026}}{%
+  \textbf{SLPR Lab} --- Speech, Language, Perception \& Reasoning, Sungkyunkwan University\\[1pt]
+  {\color{muted}Research Intern \,\textbullet\, advised by Prof.\ Kyuhong Shim}
+  \begin{itemize}[leftmargin=1.1em,itemsep=0pt,topsep=2pt]
+    \item Speech--robotics integration.
+    \item On-device speech processing.
+    \item Robust speech recognition \& enhancement.
+  \end{itemize}}
 
 % ---------- Publications ----------
 \section{Publications}
-\textbf{StreamSE: Neural Audio Codec-based Streaming Speech Enhancement for On-device Inference}\hfill{\color{muted}2026}\\
-{\color{muted}Hyunjin Choi, \textbf{\color{ink}Zinu Kim}, Junwon Moon, Jeongyun Chae, Seungbeom Kim, Kyuhong Shim}\\
-{\color{muted}NeurIPS 2026 Workshop on On-Device Intelligence (ODI)} \,\textbullet\, \href{https://arxiv.org/abs/2610.37024}{arXiv:2610.37024}\\[6pt]
-\textbf{Tap2Listen: Instant Target Switching for Streaming Audio-Visual Speaker Extraction}\hfill{\color{muted}2026}\\
-{\color{muted}Hansol Park, Minkyung Song, \textbf{\color{ink}Zinu Kim}, Yujun Lee, Hoseong Ahn, Hyunjin Choi, Kyuhong Shim}\\
-{\color{muted}NeurIPS 2026 Workshop on On-Device Intelligence (ODI)} \,\textbullet\, \href{https://arxiv.org/abs/2610.36643}{arXiv:2610.36643}
+\row{C2}{%
+  \textbf{StreamSE: Neural Audio Codec-based Streaming Speech Enhancement for On-device Inference}\\[1pt]
+  {\color{muted}Hyunjin Choi, \textbf{\color{ink}Zinu Kim}, Junwon Moon, Jeongyun Chae, Seungbeom Kim, Kyuhong Shim}\\
+  {\color{muted}NeurIPS 2026 Workshop on On-Device Intelligence (ODI)} \,\textbullet\, \href{https://arxiv.org/abs/2610.37024}{arXiv:2610.37024}}
+\row{C1}{%
+  \textbf{Tap2Listen: Instant Target Switching for Streaming Audio-Visual Speaker Extraction}\\[1pt]
+  {\color{muted}Hansol Park, Minkyung Song, \textbf{\color{ink}Zinu Kim}, Yujun Lee, Hoseong Ahn, Hyunjin Choi, Kyuhong Shim}\\
+  {\color{muted}NeurIPS 2026 Workshop on On-Device Intelligence (ODI)} \,\textbullet\, \href{https://arxiv.org/abs/2610.36643}{arXiv:2610.36643}}
 
 % ---------- Education ----------
 \section{Education}
-\textbf{Sungkyunkwan University (SKKU)}, Seoul\hfill{\color{muted}\textcolor{ok}{\textbullet}\ Expected 2030}\\[1pt]
-{\color{muted}B.S.\ in Intelligent Software (1st year) \,\textbullet\, GPA 4.19/4.5, Major 4.5/4.5}\\[6pt]
-\textbf{Gyeongsan Science High School}, Gyeongsan\hfill{\color{muted}2023 -- 2025}
+\row{\range{\now}{2026}}{%
+  \textbf{Sungkyunkwan University (SKKU)}, Seoul\\[1pt]
+  {\color{muted}B.S.\ in Intelligent Software (1st year) \,\textbullet\, expected 2030\\
+  GPA 4.19/4.5, Major 4.5/4.5}}
+\row{\range{2025}{2023}}{%
+  \textbf{Gyeongsan Science High School}, Gyeongsan}
 
 % ---------- Honors ----------
 \section{Honors}
-\textbf{CanSat Competition (KAIST)} --- Grand Prize (Minister of Science \& ICT Award), high-school division.\hfill{\color{muted}2023}\\[1pt]
-{\color{muted}Algal-bloom spread prediction \& remediation; project paper at the \href{https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11658100}{KSAS 2023 Fall Conference}.}
+\row{2023}{%
+  \textbf{CanSat Competition (KAIST)} --- Grand Prize (Minister of Science \& ICT Award), high-school division.\\[1pt]
+  {\color{muted}Algal-bloom spread prediction \& remediation; project paper at the \href{https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11658100}{KSAS 2023 Fall Conference}.}}
 
 % ---------- Software ----------
 \section{Software}
-\textbf{\href{https://zinu.kim/groovside}{GroovSide}} — macOS menu-bar app that turns the song playing in Apple Music or Spotify into a record spinning on the desktop, behind your icons.\hfill{\color{muted}Swift}\\[4pt]
-\textbf{\href{https://github.com/soysaucecrab/zipge}{zipge}} — on-device semantic search for static sites; Korean search runs entirely in the browser, with zero server cost.\hfill{\color{muted}ML, Systems}\\[4pt]
-\textbf{\href{https://github.com/soysaucecrab/sideways}{sideways}} — SOCKS5 proxy that shares an iPhone's cellular data with a Mac over USB.\hfill{\color{muted}Systems}\\[4pt]
-\textbf{\href{https://github.com/soysaucecrab/SoundLanes}{SoundLanes}} — per-app audio output routing for macOS, built on Core Audio process taps.\hfill{\color{muted}Swift, Core Audio}
+\row{Swift}{\textbf{\href{https://zinu.kim/groovside}{GroovSide}} --- macOS menu-bar app that turns the song playing in Apple Music or Spotify into a record spinning on the desktop, behind your icons.}
+\row{ML, Systems}{\textbf{\href{https://github.com/soysaucecrab/zipge}{zipge}} --- on-device semantic search for static sites; Korean search runs entirely in the browser, with zero server cost.}
+\row{Systems}{\textbf{\href{https://github.com/soysaucecrab/sideways}{sideways}} --- SOCKS5 proxy that shares an iPhone's cellular data with a Mac over USB.}
+\row{Swift, Core Audio}{\textbf{\href{https://github.com/soysaucecrab/SoundLanes}{SoundLanes}} --- per-app audio output routing for macOS, built on Core Audio process taps.}
 
 % ---------- Organizations ----------
 % miseskorea / Mises Institute Korea intentionally omitted — managed, not a personal affiliation.
 \section{Organizations}
-\textbf{\href{https://github.com/slpr-lab}{slpr-lab}} — SLPR Lab\hfill{\color{muted}\textcolor{ok}{\textbullet}\ Jun 2026 -- Present}\\[3pt]
-\textbf{\href{https://github.com/Axoneo}{Axoneo}} — developer group\hfill{\color{muted}\textcolor{ok}{\textbullet}\ Nov 2025 -- Present}\\[3pt]
-\textbf{\href{https://github.com/NFE404}{NFE404}} — three-person dev team\hfill{\color{muted}\textcolor{ok}{\textbullet}\ Nov 2025 -- Present}
+\row{\range{\now}{Jun 2026}}{\textbf{\href{https://github.com/slpr-lab}{slpr-lab}} --- SLPR Lab}
+\row{\range{\now}{Nov 2025}}{\textbf{\href{https://github.com/Axoneo}{Axoneo}} --- developer group}
+\row{\range{\now}{Nov 2025}}{\textbf{\href{https://github.com/NFE404}{NFE404}} --- three-person dev team}
 
 % ---------- Skills ----------
 \section{Skills}
-\begin{itemize}[leftmargin=1.1em,itemsep=2pt,topsep=4pt]
-  \item \textbf{Languages:} Python, C, C++, C\#, Swift
-  \item \textbf{ML \& audio:} PyTorch, on-device inference, speech enhancement \& recognition
-  \item \textbf{Also:} Unity, Astro, Cloudflare
-\end{itemize}
+\row{Languages}{Python, C, C++, C\#, Swift}
+\row{ML \& audio}{PyTorch, on-device inference, speech enhancement \& recognition}
+\row{Also}{Unity, Astro, Cloudflare}
 
 \end{document}
