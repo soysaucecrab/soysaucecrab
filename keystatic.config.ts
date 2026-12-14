@@ -18,11 +18,13 @@ export default config({
         category: fields.select({
           label: 'Category',
           options: [
-            { label: 'Research', value: 'Research' },
-            { label: 'Notes', value: 'Notes' },
-            { label: 'Dev', value: 'Dev' },
+            { label: '연구', value: '연구' },
+            { label: '개발', value: '개발' },
+            { label: '논문리뷰', value: '논문리뷰' },
+            { label: '일상', value: '일상' },
+            { label: '생각', value: '생각' },
           ],
-          defaultValue: 'Notes',
+          defaultValue: '연구',
         }),
         tags: fields.array(fields.text({ label: 'Tag' }), {
           label: 'Tags',
