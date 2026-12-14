@@ -1,0 +1,19 @@
+/* Shared design tokens + base, used by every page (home + blog).
+   Porcelain ground, ink text, one quiet slate accent. Light + dark. */
+:root{
+  --bg:#F5F5F2; --fg:#1A1B1D; --muted:#6C6F73; --line:#D9D9D3; --line-strong:#B6B6AE; --accent:#315B86; --ok:#2FA35C;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Inter','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Segoe UI',system-ui,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){ --bg:#141517; --fg:#ECECEA; --muted:#9A9DA2; --line:#2B2C2F; --line-strong:#43454A; --accent:#89B2D6; --ok:#54BE7B; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#141517; --fg:#ECECEA; --muted:#9A9DA2; --line:#2B2C2F; --line-strong:#43454A; --accent:#89B2D6; --ok:#54BE7B; color-scheme:dark; }
+
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;letter-spacing:-0.004em;}
+a{color:inherit;}
+::selection{background:color-mix(in srgb,var(--accent) 22%,transparent);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}

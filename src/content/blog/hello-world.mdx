@@ -1,0 +1,51 @@
+---
+title: "A blog on my own site"
+date: 2026-12-14
+description: "Markdown, LaTeX math, and code — rendered statically at build time."
+tags: ["meta", "notes"]
+draft: true
+---
+
+This blog lives on my own domain — no Naver, Tistory, or velog. Posts are just
+Markdown (MDX) files in the site's repository, rendered to static HTML at build
+time. Writing a post and pushing it is the whole publishing pipeline.
+
+## Math
+
+Inline math works, like the mass–energy relation $E = mc^2$, and so do display
+equations:
+
+$$
+\mathcal{L}(\theta) = -\frac{1}{N} \sum_{i=1}^{N} \log p_\theta(y_i \mid x_i)
+$$
+
+The attention weights are a softmax over scaled dot products:
+
+$$
+\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V
+$$
+
+All of this is rendered by KaTeX during the build, so there is no client-side
+math JavaScript — just a stylesheet.
+
+## Code
+
+Syntax highlighting is handled by Shiki, also at build time:
+
+```python
+import torch
+
+def scaled_dot_product_attention(q, k, v):
+    d_k = q.size(-1)
+    scores = (q @ k.transpose(-2, -1)) / d_k ** 0.5
+    return torch.softmax(scores, dim=-1) @ v
+```
+
+## The usual Markdown
+
+- Lists, **bold**, *italic*, and `inline code`
+- [Links](https://zinu.kim) back to the rest of the site
+
+> Blockquotes read in the same porcelain-and-ink palette as everything else.
+
+That's the whole engine.
