@@ -1,10 +1,23 @@
 import { config, fields, collection } from '@keystatic/core';
+import { createElement } from 'react';
 
 // Local mode: the admin UI runs during `astro dev` at /keystatic and writes
 // Markdoc (.mdoc) straight into the repo. Commit + push to publish.
 export default config({
   storage: { kind: 'local' },
-  ui: { brand: { name: 'zinu.kim' } },
+  ui: {
+    brand: {
+      name: 'zinu.kim',
+      mark: () =>
+        createElement('img', {
+          src: '/favicon.svg',
+          alt: '',
+          width: 24,
+          height: 24,
+          style: { display: 'block', borderRadius: 4 },
+        }),
+    },
+  },
   collections: {
     blog: collection({
       label: 'Blog',

@@ -19,3 +19,7 @@ yarn-error.log*
 # os / editor
 .DS_Store
 .vscode/
+
+# Local blog-editor app (machine-specific absolute paths; rebuild via tools/build-editor-app.sh)
+Blog Editor.app/
+tools/AppIcon.icns
