@@ -11,6 +11,8 @@ property editorURL : "http://localhost:4321/keystatic"
 property chromeBin : "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 -- Persistent Chrome profile so Keystatic's auto-saved drafts survive reboots.
 property chromeProfile : "/Users/zinu/Library/Application Support/BlogEditor"
+-- Content-script extension that makes Cmd/Ctrl+S save the current entry.
+property extPath : "/Users/zinu/Zinu/Project/Profile/zinukim/tools/save-shortcut-extension"
 
 on run
 	my launchEditor()
@@ -52,7 +54,7 @@ on launchEditor()
 	end if
 	-- open a standalone app-style window; fall back to the default browser
 	try
-		do shell script quoted form of chromeBin & " --app=" & quoted form of editorURL & " --user-data-dir=" & quoted form of chromeProfile & " --no-first-run --no-default-browser-check >/dev/null 2>&1 &"
+		do shell script quoted form of chromeBin & " --app=" & quoted form of editorURL & " --user-data-dir=" & quoted form of chromeProfile & " --load-extension=" & quoted form of extPath & " --no-first-run --no-default-browser-check >/dev/null 2>&1 &"
 	on error
 		do shell script "open " & quoted form of editorURL
 	end try

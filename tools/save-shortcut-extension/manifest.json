@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Blog Editor — Cmd+S Save",
+  "version": "1.0.0",
+  "description": "Save the current Keystatic entry with Cmd/Ctrl+S.",
+  "content_scripts": [
+    {
+      "matches": ["http://localhost:4321/*", "http://127.0.0.1:4321/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

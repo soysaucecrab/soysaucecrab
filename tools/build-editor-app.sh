@@ -20,9 +20,14 @@ iconutil -c icns /tmp/AppIcon.iconset -o tools/AppIcon.icns
 rm -rf "$APP"
 osacompile -o "$APP" tools/blog-editor.applescript
 
-# 3. Apply the icon and refresh Launch Services
+# 3. Apply the icon
 cp tools/AppIcon.icns "$APP/Contents/Resources/applet.icns"
 touch "$APP"
-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$PWD/$APP" 2>/dev/null || true
 
-echo "Built: $APP  (drag it to the Dock or /Applications)"
+# 4. Install into /Applications and refresh Launch Services
+DEST="/Applications/$APP"
+rm -rf "$DEST"
+mv "$APP" "$DEST"
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$DEST" 2>/dev/null || true
+
+echo "Installed: $DEST  (also pin it to the Dock if you like)"
