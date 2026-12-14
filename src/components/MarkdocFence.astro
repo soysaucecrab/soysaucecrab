@@ -1,0 +1,21 @@
+---
+import { Code } from 'astro/components';
+import Math from './Math.astro';
+
+interface Props {
+  content: string;
+  language?: string;
+}
+const { content, language } = Astro.props;
+const isMath = language === 'math' || language === 'latex';
+const code = content.replace(/\n$/, '');
+---
+{isMath ? (
+  <Math code={code} display />
+) : (
+  <Code
+    code={code}
+    lang={(language as any) || 'text'}
+    themes={{ light: 'github-light', dark: 'github-dark-dimmed' }}
+  />
+)}

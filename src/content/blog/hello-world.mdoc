@@ -1,29 +1,30 @@
 ---
-title: "A blog on my own site"
+title: A blog on my own site
 date: 2026-12-14
-description: "Markdown, LaTeX math, and code — rendered statically at build time."
-tags: ["meta", "notes"]
+description: Markdown, LaTeX math, and code — rendered statically at build time.
+category: Notes
+tags:
+  - meta
+  - notes
 draft: true
 ---
 
-This blog lives on my own domain — no Naver, Tistory, or velog. Posts are just
-Markdown (MDX) files in the site's repository, rendered to static HTML at build
-time. Writing a post and pushing it is the whole publishing pipeline.
+This blog lives on my own domain — no Naver, Tistory, or velog. Posts are
+written in a visual editor and stored in the site's repository, rendered to
+static HTML at build time.
 
 ## Math
 
 Inline math works, like the mass–energy relation $E = mc^2$, and so do display
-equations:
+equations written as a `math` code block:
 
-$$
+```math
 \mathcal{L}(\theta) = -\frac{1}{N} \sum_{i=1}^{N} \log p_\theta(y_i \mid x_i)
-$$
+```
 
-The attention weights are a softmax over scaled dot products:
-
-$$
+```math
 \mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V
-$$
+```
 
 All of this is rendered by KaTeX during the build, so there is no client-side
 math JavaScript — just a stylesheet.
